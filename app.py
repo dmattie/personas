@@ -14,10 +14,21 @@ from personas import REGISTRY
 from sheets import log_interview, sheets_configured
 
 MAX_STUDENT_TURNS = 40
+LOGO_PATH = "img/logo.png"
+LOGO_WIDTH = 160
 
-st.set_page_config(page_title="Customer Discovery Interview Simulator", page_icon="🗣️")
+st.set_page_config(page_title="BSAD 335 — Consumer Behaviour", page_icon="🗣️")
 
 get_cached_client = st.cache_resource(show_spinner=False)(get_client)
+
+
+def render_header() -> None:
+    col_logo, col_title = st.columns([1, 4], vertical_alignment="center")
+    with col_logo:
+        st.image(LOGO_PATH, width=LOGO_WIDTH)
+    with col_title:
+        st.markdown("## BSAD 335 — Consumer Behaviour")
+        st.caption("Customer Discovery Interview Simulator")
 
 
 # --- Configuration check -----------------------------------------------
@@ -44,7 +55,7 @@ if missing:
 # --- Gate screen ---------------------------------------------------------
 
 def render_gate() -> None:
-    st.title("Customer Discovery Interview Simulator")
+    render_header()
     st.write("Enter the class passphrase and your name to begin.")
     with st.form("gate_form"):
         passphrase = st.text_input("Class passphrase", type="password")
@@ -113,7 +124,7 @@ client = get_cached_client(st.secrets["GEMINI_API_KEY"])
 # going into this run (a fresh turn processed below is still allowed through).
 cap_reached = sum(1 for m in st.session_state.messages if m["role"] == "user") >= MAX_STUDENT_TURNS
 
-st.title("Customer Discovery Interview")
+render_header()
 
 for m in st.session_state.messages:
     with st.chat_message("user" if m["role"] == "user" else "assistant"):
