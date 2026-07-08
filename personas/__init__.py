@@ -6,9 +6,9 @@ PERSONA_SYSTEM_PROMPT, then add it to the imports and REGISTRY list below.
 No changes to app.py are needed.
 """
 
-from personas import dana_bakery, jess_freelancer
+from personas import cole_halifax, maya_northvan
 
-_MODULES = [dana_bakery, jess_freelancer]
+_MODULES = [cole_halifax, maya_northvan]
 
 # label -> {"id", "public", "system_prompt"}, in display order
 REGISTRY = {
